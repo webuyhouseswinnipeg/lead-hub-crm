@@ -1,4 +1,4 @@
-import { Lead } from "./types";
+import { Lead, LeadActivity } from "./types";
 
 export const mockLeads: Lead[] = [
   {
@@ -38,5 +38,32 @@ export const mockLeads: Lead[] = [
     notes: "Waiting on callback",
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
+  },
+];
+
+export const mockActivities: LeadActivity[] = [
+  {
+    id: "a1",
+    lead_id: "1",
+    type: "call",
+    summary: "Called to discuss offer — interested but wants to think about it",
+    happened_at: new Date(Date.now() - 86400000).toISOString(),
+    created_at: new Date(Date.now() - 86400000).toISOString(),
+  },
+  {
+    id: "a2",
+    lead_id: "1",
+    type: "email",
+    summary: "Sent follow-up email with comparable sales",
+    happened_at: new Date(Date.now() - 43200000).toISOString(),
+    created_at: new Date(Date.now() - 43200000).toISOString(),
+  },
+  {
+    id: "a3",
+    lead_id: "2",
+    type: "note",
+    summary: "Left voicemail, no answer",
+    happened_at: new Date(Date.now() - 172800000).toISOString(),
+    created_at: new Date(Date.now() - 172800000).toISOString(),
   },
 ];

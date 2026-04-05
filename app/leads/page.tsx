@@ -9,9 +9,17 @@ export default async function LeadsPage() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-4 flex items-center justify-between">
           <h1 className="text-2xl font-bold">Leads</h1>
-          <Link href="/" className="text-sm text-blue-600 underline">
-            Back to dashboard
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/leads/new"
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            >
+              + New Lead
+            </Link>
+            <Link href="/" className="text-sm text-blue-600 underline">
+              Dashboard
+            </Link>
+          </div>
         </div>
 
         <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white">

@@ -72,6 +72,41 @@ create table if not exists public.lead_activities (
 create index if not exists lead_activities_lead_id_idx on public.lead_activities(lead_id);
 create index if not exists lead_activities_happened_at_idx on public.lead_activities(happened_at desc);
 
+-- RLS policies
+alter table public.leads enable row level security;
+alter table public.lead_activities enable row level security;
+
+create policy "Authenticated users can read leads"
+  on public.leads for select
+  to authenticated
+  using (true);
+
+create policy "Authenticated users can insert leads"
+  on public.leads for insert
+  to authenticated
+  with check (true);
+
+create policy "Authenticated users can update leads"
+  on public.leads for update
+  to authenticated
+  using (true);
+
+create policy "Authenticated users can delete leads"
+  on public.leads for delete
+  to authenticated
+  using (true);
+
+create policy "Authenticated users can read activities"
+  on public.lead_activities for select
+  to authenticated
+  using (true);
+
+create policy "Authenticated users can insert activities"
+  on public.lead_activities for insert
+  to authenticated
+  with check (true);
+
+-- updated_at trigger
 create or replace function public.set_updated_at()
 returns trigger as $$
 begin

@@ -38,6 +38,15 @@ export interface Lead {
   updated_at: string;
 }
 
+export interface DashboardMetrics {
+  totalLeads: number;
+  byStage: Record<LeadStage, number>;
+  byTemperature: Record<LeadTemperature, number>;
+  overdueFollowUps: number;
+  newLeadsThisWeek: number;
+  newLeadsThisMonth: number;
+}
+
 export interface LeadActivity {
   id: string;
   lead_id: string;

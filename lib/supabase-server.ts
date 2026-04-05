@@ -1,14 +1,2 @@
-import { createClient } from "@supabase/supabase-js";
-
-export function getSupabaseServerClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-  if (!url || !serviceRoleKey) {
-    throw new Error(
-      "Missing Supabase server env vars. Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY"
-    );
-  }
-
-  return createClient(url, serviceRoleKey);
-}
+// Re-export from new location for backwards compatibility
+export { getSupabaseAdmin as getSupabaseServerClient } from "./supabase/admin";
